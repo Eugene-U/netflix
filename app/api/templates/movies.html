@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Фильмы и сериалы</title>
+    <link rel="stylesheet" href="/static/css/movies.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+</head>
+<body>
+    <!-- Netflix Header -->
+    <header class="netflix-header">
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="/movies" class="netflix-logo">
+                    <span class="netflix-logo-text">NETFLIX</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="/movies" class="nav-link active">Главная</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Новинки</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Популярное</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Мой список</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="user-menu">
+                    <button class="user-btn">
+                        <i class="fas fa-user"></i>
+                        <span>{{ user.username }}</span>
+                        <i class="fas fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Профиль</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Настройки</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/" class="dropdown-item logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Выйти</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search and Filters -->
+    <div class="filters-container">
+        <form method="get" action="/movies" id="filter-form" class="filters-form">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" 
+                       name="q" 
+                       value="{{ current_filters.q }}" 
+                       placeholder="Поиск фильмов и сериалов..."
+                       class="search-input"
+                       oninput="submitFormDelayed()">
+            </div>
+            
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-film"></i>
+                        <span>Тип</span>
+                    </label>
+                    <select name="type" class="netflix-select" onchange="this.form.submit()">
+                        <option value="">Все типы</option>
+                        {% for type in filters.type %}
+                        <option value="{{ type }}" {% if current_filters.type == type %}selected{% endif %}>
+                            {{ type }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-star"></i>
+                        <span>Рейтинг</span>
+                    </label>
+                    <select name="rating" class="netflix-select" onchange="this.form.submit()">
+                        <option value="">Все рейтинги</option>
+                        {% for rating in filters.rating %}
+                        <option value="{{ rating }}" {% if current_filters.rating == rating %}selected{% endif %}>
+                            {{ rating }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-tags"></i>
+                        <span>Жанр</span>
+                    </label>
+                    <select name="listed_in" class="netflix-select" onchange="this.form.submit()">
+                        <option value="">Все жанры</option>
+                        {% for listed_in in filters.listed_in %}
+                        <option value="{{ listed_in }}" {% if current_filters.listed_in == listed_in %}selected{% endif %}>
+                            {{ listed_in }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <button type="button" class="netflix-btn secondary" onclick="resetFilters()">
+                        <i class="fas fa-times"></i>
+                        <span>Сбросить</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Results Header -->
+        <div class="results-header">
+            <h1 class="page-title">Фильмы и сериалы</h1>
+            <div class="results-info">
+                <span class="results-count">{{ total_count }} результатов</span>
+                <div class="pagination-info">
+                    <span>Страница {{ page }} из {{ total_pages }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movies Grid -->
+        {% if movies %}
+        <div class="movies-grid">
+            {% for movie in movies %}
+            <div class="movie-card" data-id="{{ movie.show_id }}">
+                <!-- Movie Poster Placeholder -->
+                <div class="movie-poster">
+                    <div class="poster-placeholder">
+                        <i class="fas fa-film"></i>
+                        <span class="movie-type">{{ movie.type }}</span>
+                    </div>
+                    <div class="movie-overlay">
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="movie-info">
+                            <span class="movie-rating">{{ movie.rating }}</span>
+                            <span class="movie-year">{{ movie.release_year }}</span>
+                            <span class="movie-duration">{{ movie.duration }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Movie Details -->
+                <div class="movie-details">
+                    <h3 class="movie-title" title="{{ movie.title }}">
+                        {{ movie.title }}
+                    </h3>
+                    
+                    {% if movie.director and movie.director|length > 0 %}
+                    <div class="movie-directors">
+                        <span class="detail-label">Режиссер:</span>
+                        <span class="detail-value">
+                            {% set first_three = movie.director[:3] %}
+                            {{ first_three|join(', ') }}{% if movie.director|length > 3 %}...{% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    {% if movie.cast and movie.cast|length > 0 %}
+                    <div class="movie-cast">
+                        <span class="detail-label">В ролях:</span>
+                        <span class="detail-value">
+                            {% set first_three = movie.cast[:3] %}
+                            {{ first_three|join(', ') }}{% if movie.cast|length > 3 %}...{% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if movie.listed_in %}
+                    <div class="movie-genres">
+                        {% for genre in movie.listed_in %}
+                        <span class="genre-tag">{{ genre }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <p class="movie-description" title="{{ movie.description }}">
+                        {{ movie.description|truncate(150) }}
+                    </p>
+                    
+                    {% if movie.date_added %}
+                    <div class="movie-date">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>Добавлено: {{ movie.date_added }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results">
+            <div class="no-results-content">
+                <i class="fas fa-film fa-4x"></i>
+                <h2>Фильмы не найдены</h2>
+                <p>Попробуйте изменить параметры поиска</p>
+                <button class="netflix-btn" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i>
+                    <span>Сбросить фильтры</span>
+                </button>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if page > 1 %}
+            <a href="{{ build_url(page=page-1) }}" class="pagination-btn prev">
+                <i class="fas fa-chevron-left"></i>
+                <span>Назад</span>
+            </a>
+            {% endif %}
+            
+            <div class="pagination-numbers">
+                {% for p in range(1, total_pages + 1) %}
+                    {% if (p <= 3) or (p >= total_pages - 2) or (p >= page - 2 and p <= page + 2) %}
+                        {% if p == page %}
+                        <span class="page-number active">{{ p }}</span>
+                        {% else %}
+                        <a href="{{ build_url(page=p) }}" class="page-number">{{ p }}</a>
+                        {% endif %}
+                    {% elif (p == 4 and page > 5) or (p == total_pages - 3 and page < total_pages - 4) %}
+                        <span class="page-dots">...</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            {% if page < total_pages %}
+            <a href="{{ build_url(page=page+1) }}" class="pagination-btn next">
+                <span>Далее</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </main>
+
+    <!-- Netflix Footer -->
+    <footer class="netflix-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="netflix-logo-text">NETFLIX</span>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Справка</a>
+                <a href="#" class="footer-link">Права</a>
+                <a href="#" class="footer-link">Конфиденциальность</a>
+                <a href="#" class="footer-link">Связь с нами</a>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 Netflix Clone. Это демонстрационный проект.</p>
+                <p class="footer-disclaimer">
+                    Данные предоставлены из открытых источников. Проект не связан с Netflix, Inc.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/movies.js"></script>
+</body>
+</html>

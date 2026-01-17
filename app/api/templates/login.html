@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Авторизация</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+</head>
+<body>
+    <!-- Netflix Header -->
+    <header class="netflix-header">
+        <div class="header-container">
+            <a href="/" class="netflix-logo">
+                <span class="netflix-logo-text">NETFLIX</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="login-container">
+        <div class="login-card">
+            <!-- Background Gradient -->
+            <div class="gradient-bg"></div>
+            
+            <!-- Card Content -->
+            <div class="card-content">
+                <h1 class="login-title">Войти</h1>
+                
+                <!-- Notifications -->
+                {% if error %}
+                <div class="notification error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>{{ error }}</span>
+                </div>
+                {% endif %}
+                
+                {% if success %}
+                <div class="notification success">
+                    <i class="fas fa-check-circle"></i>
+                    <span>{{ success }}</span>
+                </div>
+                {% endif %}
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" data-tab="login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Вход</span>
+                    </button>
+                    <button class="tab" data-tab="register">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Регистрация</span>
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <form method="post" action="/login" class="auth-form active" id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="username" placeholder="Логин" required 
+                               class="netflix-input">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="Пароль" required 
+                               class="netflix-input" id="loginPassword">
+                        <button type="button" class="show-password" data-target="loginPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <button type="submit" class="netflix-btn login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Войти</span>
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form method="post" action="/register" class="auth-form" id="registerForm">
+                    <div class="input-group">
+                        <i class="fas fa-user-plus"></i>
+                        <input type="text" name="username" placeholder="Придумайте логин" required 
+                               class="netflix-input">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="Придумайте пароль" required 
+                               class="netflix-input" id="registerPassword">
+                        <button type="button" class="show-password" data-target="registerPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <button type="submit" class="netflix-btn register-btn">
+                        <i class="fas fa-user-check"></i>
+                        <span>Зарегистрироваться</span>
+                    </button>
+                </form>
+
+                <!-- Footer -->
+                <div class="login-footer">
+                    <p>© 2026 Netflix Clone. Это демонстрационный проект.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/login.js"></script>
+</body>
+</html>

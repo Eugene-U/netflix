@@ -1,0 +1,656 @@
+/* Netflix Style Movies CSS */
+:root {
+    --netflix-red: #e50914;
+    --netflix-red-dark: #b20710;
+    --netflix-black: #141414;
+    --netflix-dark: #181818;
+    --netflix-gray: #303030;
+    --netflix-light-gray: #757575;
+    --netflix-white: #ffffff;
+    --netflix-hover: rgba(255, 255, 255, 0.1);
+    --card-bg: #2a2a2a;
+    --card-hover: #383838;
+    --transition: all 0.3s ease;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--netflix-black);
+    color: var(--netflix-white);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Header */
+.netflix-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(to bottom, 
+        rgba(20, 20, 20, 0.95) 0%, 
+        rgba(20, 20, 20, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 68px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.netflix-logo {
+    text-decoration: none;
+}
+
+.netflix-logo-text {
+    color: var(--netflix-red);
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: var(--netflix-white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+    opacity: 0.7;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    opacity: 1;
+    color: var(--netflix-white);
+}
+
+.nav-link.active {
+    font-weight: 700;
+}
+
+/* User Menu */
+.user-menu {
+    position: relative;
+}
+
+.user-btn {
+    background: var(--netflix-gray);
+    border: none;
+    color: var(--netflix-white);
+    padding: 8px 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.user-btn:hover {
+    background: var(--netflix-hover);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: var(--netflix-dark);
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    min-width: 200px;
+    display: none;
+    z-index: 1001;
+    border: 1px solid var(--netflix-gray);
+}
+
+.user-menu:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--netflix-white);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background: var(--netflix-hover);
+}
+
+.dropdown-item.logout {
+    color: #ff6b6b;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: var(--netflix-gray);
+    margin: 4px 0;
+}
+
+/* Filters Container */
+.filters-container {
+    background: var(--netflix-dark);
+    padding: 2rem 4%;
+    border-bottom: 1px solid var(--netflix-gray);
+}
+
+.filters-form {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--netflix-light-gray);
+    font-size: 1.2rem;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 20px 14px 48px;
+    background: var(--netflix-gray);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--netflix-white);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--netflix-white);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.search-input::placeholder {
+    color: var(--netflix-light-gray);
+}
+
+.filter-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--netflix-light-gray);
+}
+
+.netflix-select {
+    background: var(--netflix-gray);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--netflix-white);
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    min-width: 180px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.netflix-select:focus {
+    outline: none;
+    border-color: var(--netflix-white);
+}
+
+.netflix-select option {
+    background: var(--netflix-dark);
+    color: var(--netflix-white);
+}
+
+/* Buttons */
+.netflix-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.netflix-btn.secondary {
+    background: transparent;
+    color: var(--netflix-white);
+    border: 1px solid var(--netflix-light-gray);
+}
+
+.netflix-btn.secondary:hover {
+    background: var(--netflix-hover);
+    border-color: var(--netflix-white);
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 4%;
+}
+
+.results-header {
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.results-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--netflix-light-gray);
+    font-size: 0.9rem;
+}
+
+/* Movies Grid */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.movie-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+    background: var(--card-hover);
+}
+
+.movie-poster {
+    position: relative;
+    height: 200px;
+    background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+    overflow: hidden;
+}
+
+.poster-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--netflix-light-gray);
+    font-size: 4rem;
+}
+
+.poster-placeholder .movie-type {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--netflix-white);
+    background: var(--netflix-red);
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+.movie-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-top: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+.play-btn {
+    background: var(--netflix-red);
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 1rem;
+}
+
+.play-btn i {
+    color: var(--netflix-white);
+    font-size: 1.5rem;
+}
+
+.play-btn:hover {
+    background: var(--netflix-red-dark);
+    transform: scale(1.1);
+}
+
+.movie-info {
+    display: flex;
+    gap: 1rem;
+    color: var(--netflix-white);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.movie-details {
+    padding: 1.5rem;
+}
+
+.movie-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.detail-label {
+    color: var(--netflix-light-gray);
+    font-size: 0.85rem;
+    margin-right: 4px;
+}
+
+.detail-value {
+    color: var(--netflix-white);
+    font-size: 0.85rem;
+}
+
+.movie-directors,
+.movie-cast {
+    margin-bottom: 0.5rem;
+}
+
+.movie-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 1rem 0;
+}
+
+.genre-tag {
+    background: var(--netflix-gray);
+    color: var(--netflix-white);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+}
+
+.movie-description {
+    color: var(--netflix-light-gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.movie-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--netflix-light-gray);
+    font-size: 0.85rem;
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--netflix-light-gray);
+}
+
+.no-results-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.no-results i {
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+}
+
+.no-results h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--netflix-white);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--netflix-gray);
+}
+
+.pagination-btn {
+    background: var(--netflix-gray);
+    border: none;
+    color: var(--netflix-white);
+    padding: 8px 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--netflix-hover);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-numbers {
+    display: flex;
+    gap: 4px;
+}
+
+.page-number {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: var(--netflix-white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.page-number:hover:not(.active) {
+    background: var(--netflix-hover);
+}
+
+.page-number.active {
+    background: var(--netflix-red);
+    color: var(--netflix-white);
+    font-weight: 600;
+}
+
+.page-dots {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--netflix-light-gray);
+}
+
+/* Footer */
+.netflix-footer {
+    background: var(--netflix-dark);
+    padding: 3rem 4% 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--netflix-gray);
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    margin-bottom: 1.5rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: var(--netflix-light-gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--netflix-white);
+}
+
+.footer-copy {
+    color: var(--netflix-light-gray);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.footer-disclaimer {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    
+    .nav-menu {
+        display: none;
+    }
+    
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .netflix-select {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .movies-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .movie-poster {
+        height: 300px;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
